@@ -14,14 +14,23 @@ jobs:
       - name: Verify Live Cloudflare x402 Gateway, Discovery, 9 Paid Routes & Official MCP Registry
         run: |
           set -euo pipefail
-          curl -fsS https://api-402.lumorb.com/v1/health | grep -q '"status": "ok"'
-          curl -fsS https://api-402.lumorb.com/.well-known/x402 | grep -q 'eip155:8453'
-          curl -fsS https://api-402.lumorb.com/openapi.json | grep -q 'x-payment-info'
-          curl -fsS https://api-402.lumorb.com/llms.txt | grep -q 'Aegis-402'
-          curl -fsS "https://api-402.lumorb.com/v1/preview?tool=email" | grep -q '"VALID"'
-          curl -fsS "https://api-402.lumorb.com/v1/preview?tool=ats" | grep -q '"greenhouse"'
-          curl -fsS "https://api-402.lumorb.com/v1/preview?tool=iso20022" | grep -q '"valid": true'
-          curl -fsS "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.xiaokaizhou%2Faegis-402/versions/latest" | grep -q 'api-402.lumorb.com/mcp'
+          check_contains() {
+            local url="$1"
+            local needle="$2"
+            local body
+            body=$(curl -fsS "$url")
+            grep -Fq "$needle" <<< "$body"
+            echo "OK: $url contains $needle"
+          }
+
+          check_contains "https://api-402.lumorb.com/v1/health" '"status": "ok"'
+          check_contains "https://api-402.lumorb.com/.well-known/x402" 'eip155:8453'
+          check_contains "https://api-402.lumorb.com/openapi.json" 'x-payment-info'
+          check_contains "https://api-402.lumorb.com/llms.txt" 'Aegis-402'
+          check_contains "https://api-402.lumorb.com/v1/preview?tool=email" '"VALID"'
+          check_contains "https://api-402.lumorb.com/v1/preview?tool=ats" '"greenhouse"'
+          check_contains "https://api-402.lumorb.com/v1/preview?tool=iso20022" '"valid": true'
+          check_contains "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.xiaokaizhou%2Faegis-402/versions/latest" 'api-402.lumorb.com/mcp'
 
           for route in \
             /v1/email/verify \
@@ -38,7 +47,8 @@ jobs:
             test "$code" -eq 402
           done
 
-          curl -fsS -X POST https://api-402.lumorb.com/mcp \
+          mcp_body=$(curl -fsS -X POST https://api-402.lumorb.com/mcp \
             -H "Content-Type: application/json" \
-            -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' | grep -q 'verify_email_deliverability'
+            -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}')
+          grep -Fq 'verify_email_deliverability' <<< "$mcp_body"
           echo "ALL 9 X402 ENDPOINTS, MCP SERVER & OFFICIAL REGISTRY PASSED!"

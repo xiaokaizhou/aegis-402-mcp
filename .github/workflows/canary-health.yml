@@ -1,0 +1,51 @@
+name: Aegis-402 Canary Health & Schema-Drift Monitor
+
+on:
+  schedule:
+    - cron: "17 */12 * * *"
+  workflow_dispatch:
+
+jobs:
+  canary-probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify Live x402 Gateway, OpenAPI, MCP & Preview Routes
+        run: |
+          python3 - << 'EOF'
+          import json, urllib.request, urllib.error
+
+          BASE = "https://api-402.lumorb.com"
+
+          def get_json(path, method="GET", body=None):
+              data = json.dumps(body).encode() if body else None
+              hdrs = {"User-Agent": "AegisCanaryMonitor/2.0"}
+              if body:
+                  hdrs["Content-Type"] = "application/json"
+              req = urllib.request.Request(BASE + path, data=data, headers=hdrs, method=method)
+              with urllib.request.urlopen(req, timeout=15) as r:
+                  return r.status, json.loads(r.read().decode())
+
+          st_h, health = get_json("/v1/health")
+          assert st_h == 200 and health.get("status") == "ok", f"Health failed: {health}"
+
+          st_x, x402_doc = get_json("/.well-known/x402")
+          assert st_x == 200 and x402_doc.get("x402Version") == 2, "x402 manifest invalid"
+
+          st_p, preview = get_json("/v1/preview?tool=iso20022")
+          assert st_p == 200 and preview["sample"]["valid"] is True, f"ISO20022 canary drift: {preview}"
+
+          st_m, mcp = get_json("/mcp", method="POST", body={"jsonrpc": "2.0", "id": 1, "method": "tools/list"})
+          tools = mcp.get("result", {}).get("tools", [])
+          assert st_m == 200 and len(tools) >= 5, f"MCP tools/list degraded: {mcp}"
+
+          # Verify HTTP 402 Payment Required fires before 422 on empty POST
+          req_402 = urllib.request.Request(BASE + "/v1/iso20022/validate", method="POST", headers={"User-Agent": "AegisCanaryMonitor/2.0"})
+          try:
+              urllib.request.urlopen(req_402, timeout=15)
+              raise AssertionError("Expected HTTP 402 on unpaid call")
+          except urllib.error.HTTPError as err:
+              assert err.code == 402, f"Expected 402, got {err.code}"
+              assert err.headers.get("PAYMENT-REQUIRED"), "Missing PAYMENT-REQUIRED header"
+
+          print("ALL 5 CANARY CHECKS PASSED.")
+          EOF

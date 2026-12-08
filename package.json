@@ -1,0 +1,27 @@
+{
+  "name": "aegis-402-mcp",
+  "version": "2.0.0",
+  "description": "Model Context Protocol (MCP) server & x402 Base USDC client for deterministic ISO-20022 validation, SEC EDGAR XBRL financials, OSV/KEV SBOM security auditing, EU VIES VAT/IBAN compliance, and AI crawler/llms.txt readiness.",
+  "type": "module",
+  "bin": {
+    "aegis-402-mcp": "./bin/mcp-stdio-bridge.mjs"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "x402",
+    "iso-20022",
+    "sec-edgar",
+    "xbrl",
+    "sbom",
+    "osv",
+    "eu-vies-vat",
+    "iban",
+    "llms-txt",
+    "ai-agents"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

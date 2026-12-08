@@ -16,11 +16,11 @@ Available via **Model Context Protocol (MCP)**, **HTTP `x402` (Base Mainnet `USD
 
 | Tool / Endpoint | Price (Base USDC) | Apify Store Actor | Description |
 | :--- | :---: | :--- | :--- |
-| `POST /v1/iso20022/validate` | `$0.008` | `brightish_binturong/iso-20022-xml-payment-validator` | Exact-Decimal ISO-20022 (`pain.001` / `camt.053` / `pacs.008`) `CtrlSum` & `NbOfTxs` reconciler + IBAN Mod-97 & SWIFT/BIC check |
-| `POST /v1/sec-edgar/xbrl-financials` | `$0.010` | `brightish_binturong/sec-edgar-xbrl-financials-ratios` | Live US SEC EDGAR XBRL (`10-K` / `10-Q`) normalized Revenue, Net Income, Cash, Debt, OCF & financial health ratios by Ticker or CIK |
-| `POST /v1/security/sbom-osv-kev-audit` | `$0.008` | `brightish_binturong/osv-kev-sbom-supply-chain-auditor` | Live Google `OSV.dev` CVEs + CISA Known Exploited Vulnerabilities + `postinstall` hook backdoor & typosquat SBOM scanner |
-| `POST /v1/agent-readiness/x402-mcp-llms-audit` | `$0.010` | `brightish_binturong/ai-agent-x402-mcp-llms-txt-auditor` | Live audit of 14 AI search crawlers (`GPTBot`, `ClaudeBot`, `PerplexityBot`), `/llms.txt`, `/.well-known/x402` & OpenAPI `x-payment-info` |
-| `POST /v1/eu-b2b/vat-iban-invoice-verify` | `$0.006` | `brightish_binturong/eu-vies-vat-iban-invoice-validator` | Live European Commission VIES VAT check + ISO-13616 IBAN Mod-97 + exact-Decimal B2B invoice VAT reconciler |
+| `POST /v1/iso20022/validate` | `$0.008` | `Mr.xiao/iso-20022-xml-payment-validator` | Exact-Decimal ISO-20022 (`pain.001` / `camt.053` / `pacs.008`) `CtrlSum` & `NbOfTxs` reconciler + IBAN Mod-97 & SWIFT/BIC check |
+| `POST /v1/sec-edgar/xbrl-financials` | `$0.010` | `Mr.xiao/sec-edgar-xbrl-financials-ratios` | Live US SEC EDGAR XBRL (`10-K` / `10-Q`) normalized Revenue, Net Income, Cash, Debt, OCF & financial health ratios by Ticker or CIK |
+| `POST /v1/security/sbom-osv-kev-audit` | `$0.008` | `Mr.xiao/osv-kev-sbom-supply-chain-auditor` | Live Google `OSV.dev` CVEs + CISA Known Exploited Vulnerabilities + `postinstall` hook backdoor & typosquat SBOM scanner |
+| `POST /v1/agent-readiness/x402-mcp-llms-audit` | `$0.010` | `Mr.xiao/ai-agent-x402-mcp-llms-txt-auditor` | Live audit of 14 AI search crawlers (`GPTBot`, `ClaudeBot`, `PerplexityBot`), `/llms.txt`, `/.well-known/x402` & OpenAPI `x-payment-info` |
+| `POST /v1/eu-b2b/vat-iban-invoice-verify` | `$0.006` | `Mr.xiao/eu-vies-vat-iban-invoice-validator` | Live European Commission VIES VAT check + ISO-13616 IBAN Mod-97 + exact-Decimal B2B invoice VAT reconciler |
 
 ## Connect in Claude Desktop / Cursor / Windsurf (MCP)
 

@@ -1,0 +1,40 @@
+{
+  "name": "Aegis-402 Daily ATS Jobs Monitor (Greenhouse/Lever/Ashby)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": { "interval": [{ "field": "hours", "hoursInterval": 24 }] }
+      },
+      "id": "schedule-trigger",
+      "name": "Daily Schedule",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/mr.xiao~ats-jobs-scraper-greenhouse-lever-ashby/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            { "name": "token", "value": "={{ $env.APIFY_TOKEN }}" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"greenhouseBoards\": [\"stripe\", \"anthropic\", \"figma\"],\n  \"ashbyBoards\": [\"openai\", \"linear\", \"ramp\"],\n  \"keyword\": \"engineer\",\n  \"remoteOnly\": true,\n  \"maxJobsPerCompany\": 25\n}"
+      },
+      "id": "apify-ats",
+      "name": "Fetch Live ATS Jobs",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [500, 300]
+    }
+  ],
+  "connections": {
+    "Daily Schedule": {
+      "main": [[{ "node": "Fetch Live ATS Jobs", "type": "main", "index": 0 }]]
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "name": "Aegis-402 Shopify Store Price & Discount Monitor ($0.45/1K)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": { "interval": [{ "field": "hours", "hoursInterval": 24 }] }
+      },
+      "id": "schedule-trigger",
+      "name": "Daily Price Check",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/mr.xiao~shopify-store-products-prices-scraper/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            { "name": "token", "value": "={{ $env.APIFY_TOKEN }}" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"storeUrls\": [\"https://www.kyliecosmetics.com\", \"https://www.gymshark.com\"],\n  \"maxProductsPerStore\": 100,\n  \"inStockOnly\": true\n}"
+      },
+      "id": "apify-shopify",
+      "name": "Scrape Shopify Store Catalog",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [500, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "conditions": [
+            {
+              "leftValue": "={{ $json.maxDiscountPct }}",
+              "rightValue": 10,
+              "operator": { "type": "number", "operation": "gte" }
+            }
+          ]
+        }
+      },
+      "id": "filter-discounts",
+      "name": "Filter Discounted Items (>= 10% Off)",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2,
+      "position": [760, 300]
+    }
+  ],
+  "connections": {
+    "Daily Price Check": {
+      "main": [[{ "node": "Scrape Shopify Store Catalog", "type": "main", "index": 0 }]]
+    },
+    "Scrape Shopify Store Catalog": {
+      "main": [[{ "node": "Filter Discounted Items (>= 10% Off)", "type": "main", "index": 0 }]]
+    }
+  }
+}

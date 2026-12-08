@@ -1,0 +1,64 @@
+{
+  "name": "Aegis-402 Bulk Email Verifier ($0.49/1K — Apify)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "manual-trigger",
+      "name": "When clicking Execute Workflow",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/mr.xiao~bulk-email-verifier-mx-spf-dmarc/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            { "name": "token", "value": "={{ $env.APIFY_TOKEN }}" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"emails\": [\n    \"support@stripe.com\",\n    \"sales@openai.com\",\n    \"test@mailinator.com\"\n  ],\n  \"enableSmtpProbe\": false\n}"
+      },
+      "id": "apify-verify",
+      "name": "Verify Emails via Aegis Apify Actor",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [500, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "conditions": [
+            {
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "VALID",
+              "operator": { "type": "string", "operation": "equals" }
+            },
+            {
+              "leftValue": "={{ $json.deliverabilityScore }}",
+              "rightValue": 75,
+              "operator": { "type": "number", "operation": "gte" }
+            }
+          ]
+        }
+      },
+      "id": "filter-valid",
+      "name": "Keep Only Verified Emails (Score >= 75)",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2,
+      "position": [760, 300]
+    }
+  ],
+  "connections": {
+    "When clicking Execute Workflow": {
+      "main": [[{ "node": "Verify Emails via Aegis Apify Actor", "type": "main", "index": 0 }]]
+    },
+    "Verify Emails via Aegis Apify Actor": {
+      "main": [[{ "node": "Keep Only Verified Emails (Score >= 75)", "type": "main", "index": 0 }]]
+    }
+  }
+}

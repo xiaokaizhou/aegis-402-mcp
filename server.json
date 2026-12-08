@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.xiaokaizhou/aegis-402",
+  "title": "Aegis-402: Email Verifier, ATS Jobs, Contacts, ISO-20022, SEC EDGAR & SBOM (x402)",
+  "description": "9 pay-per-call x402 Base USDC tools: Email MX/DMARC, ATS jobs, contacts, ISO-20022, SEC & SBOM.",
+  "version": "3.0.0",
+  "websiteUrl": "https://api-402.lumorb.com",
+  "repository": {
+    "url": "https://github.com/xiaokaizhou/aegis-402-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api-402.lumorb.com/mcp"
+    }
+  ]
+}

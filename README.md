@@ -52,12 +52,15 @@ https://mcp.apify.com/?tools=mr.xiao/iso-20022-xml-payment-validator,mr.xiao/sec
 
 ---
 
-## 9 Live Pay-Per-Call x402 Endpoints (Base Mainnet USDC, `eip155:8453`)
+## 12 Live Pay-Per-Call x402 Endpoints (Base Mainnet USDC, `eip155:8453`) + Free MCP Preview Tool
 
-No signup, no subscription, no API key — send a `POST` (JSON) or `GET` (query params) request, receive standard HTTP `402 Payment Required` (`PAYMENT-REQUIRED` header), attach your EIP-3009 Base USDC `PAYMENT-SIGNATURE`, and settle gaslessly via PayAI Facilitator.
+No signup, no subscription, no API key — send a `POST` (JSON) or `GET` (query params) request, receive standard HTTP `402 Payment Required` (`PAYMENT-REQUIRED` header), attach your EIP-3009 Base USDC `PAYMENT-SIGNATURE`, and settle gaslessly via PayAI Facilitator. On `/mcp`, call `get_aegis_free_preview` anytime for free!
 
 | Endpoint | Price (USDC) | Free Sample Preview |
 | :--- | :---: | :--- |
+| `POST/GET /v1/crypto/token-honeypot-audit` | `$0.005` | [`/v1/preview?tool=token`](https://api-402.lumorb.com/v1/preview?tool=token) |
+| `POST/GET /v1/crypto/wallet-intel` | `$0.004` | [`/v1/preview?tool=wallet`](https://api-402.lumorb.com/v1/preview?tool=wallet) |
+| `POST/GET /v1/web/markdown-extract` | `$0.003` | [`/v1/preview?tool=markdown`](https://api-402.lumorb.com/v1/preview?tool=markdown) |
 | `POST/GET /v1/email/verify` | `$0.004` | [`/v1/preview?tool=email`](https://api-402.lumorb.com/v1/preview?tool=email) |
 | `POST/GET /v1/ats/jobs` | `$0.008` | [`/v1/preview?tool=ats`](https://api-402.lumorb.com/v1/preview?tool=ats) |
 | `POST/GET /v1/website/contacts-tech` | `$0.008` | [`/v1/preview?tool=dns`](https://api-402.lumorb.com/v1/preview?tool=dns) |

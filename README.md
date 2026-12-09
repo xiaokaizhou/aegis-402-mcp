@@ -1,12 +1,14 @@
 # Aegis-402 — Deterministic APIs for AI Agents, MCP & Bulk Automation
 
 [![Official MCP Registry](https://img.shields.io/badge/MCP%20Registry-io.github.xiaokaizhou%2Faegis--402-0ea5e9)](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.xiaokaizhou%2Faegis-402/versions/latest)
-[![x402scan Listed](https://img.shields.io/badge/x402scan-9%20Endpoints%20Verified-10b981)](https://www.x402scan.com/server/34458c9b-61ae-49d1-9a73-fd4997487bcc)
+[![Aegis-402 MCP connector](https://glama.ai/mcp/connectors/io.github.xiaokaizhou/aegis-402/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.xiaokaizhou/aegis-402)
+[![x402scan Listed](https://img.shields.io/badge/x402scan-12%20Endpoints%20Verified-10b981)](https://www.x402scan.com/server/34458c9b-61ae-49d1-9a73-fd4997487bcc)
 [![Base Mainnet USDC](https://img.shields.io/badge/Payment-x402%20Base%20USDC-2563eb)](https://api-402.lumorb.com/.well-known/x402)
 [![Apify Store](https://img.shields.io/badge/Apify%20Store-mr.xiao-f59e0b)](https://apify.com/mr.xiao)
 
-**Zero-hallucination commercial data, lead verification, ATS jobs feeds, financial compliance & supply-chain security tools** — usable **pay-per-call with no API key via HTTP x402 (Base Mainnet USDC)**, via **Model Context Protocol (`/mcp`)**, or at **bulk scale on Apify Store ($0 start fee, 45%–85% below legacy SaaS)**.
+**Zero-hallucination EVM token/wallet security, lead & email verification, ATS jobs feeds, edge webpage-to-markdown, financial compliance & supply-chain security tools** — usable **pay-per-call with no API key via HTTP x402 (Base Mainnet USDC)**, via **Model Context Protocol (`/mcp`)**, or at **bulk scale on Apify Store ($0 start fee, 45%–85% below legacy SaaS)**.
 
+- **Glama MCP Connector Listing (Try Online / Inspect Quality Score)**: [https://glama.ai/mcp/connectors/io.github.xiaokaizhou/aegis-402](https://glama.ai/mcp/connectors/io.github.xiaokaizhou/aegis-402) — browse all 13 MCP tools (including `get_aegis_free_preview`), check our quality score, and test the server online using [Glama MCP Inspector](https://glama.ai/mcp/inspector).
 - **Live Gateway & Interactive Docs**: [https://api-402.lumorb.com](https://api-402.lumorb.com)
 - **Live GitHub Pages Comparison & Free Tester**: [https://xiaokaizhou.github.io/aegis-402-mcp/](https://xiaokaizhou.github.io/aegis-402-mcp/)
 - **Streamable HTTP MCP Endpoint**: `https://api-402.lumorb.com/mcp`

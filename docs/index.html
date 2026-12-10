@@ -35,11 +35,12 @@
 <body>
 <div class="wrap">
   <h1>Aegis-402 &mdash; Deterministic APIs for AI Agents, MCP &amp; Bulk Automation</h1>
-  <p class="lead">Cut lead-enrichment, job-feed, e-commerce, and compliance API bills by <strong>45%&ndash;85%</strong>. Call <strong>9 live Base Mainnet USDC x402 APIs</strong> with zero signup, install our <strong>Official MCP Registry server</strong> in 1 click, or run <strong>10 zero-config Apify Store Actors ($0 start fee)</strong>.</p>
+  <p class="lead">Cut lead-enrichment, job-feed, crypto-security, e-commerce, and compliance API bills by <strong>45%&ndash;85%</strong>. Call <strong>12 live Base Mainnet USDC x402 APIs ($0.003&ndash;$0.010)</strong> with zero signup, install our <strong>Official MCP Registry &amp; Glama server</strong> in 1 click, or run <strong>zero-config Apify Store Actors ($0 start fee)</strong>.</p>
   <div class="pillrow">
+    <a class="pill ok" href="https://glama.ai/mcp/connectors/io.github.xiaokaizhou/aegis-402" target="_blank" rel="noopener">Glama MCP Connector</a>
     <a class="pill ok" href="https://registry.modelcontextprotocol.io/v0.1/servers/io.github.xiaokaizhou%2Faegis-402/versions/latest" target="_blank">Official MCP Registry: io.github.xiaokaizhou/aegis-402</a>
-    <a class="pill" href="https://api-402.lumorb.com" target="_blank">Live x402 Gateway</a>
-    <a class="pill" href="https://www.x402scan.com/server/34458c9b-61ae-49d1-9a73-fd4997487bcc" target="_blank">x402scan (9 Verified)</a>
+    <a class="pill" href="https://api-402.lumorb.com/docs" target="_blank">Live x402 Gateway</a>
+    <a class="pill" href="https://www.x402scan.com/server/34458c9b-61ae-49d1-9a73-fd4997487bcc" target="_blank">x402scan Verified</a>
     <a class="pill" href="https://apify.com/mr.xiao" target="_blank">Apify Store (mr.xiao)</a>
     <a class="pill" href="https://github.com/xiaokaizhou/aegis-402-mcp" target="_blank">GitHub &amp; n8n Templates</a>
   </div>
@@ -47,6 +48,9 @@
   <h2>Interactive Live Free Preview (Direct from https://api-402.lumorb.com)</h2>
   <div class="tester">
     <div class="btns">
+      <button onclick="runPreview('token')">Test Token Honeypot Audit</button>
+      <button onclick="runPreview('wallet')">Test EVM Wallet Risk</button>
+      <button onclick="runPreview('markdown')">Test Webpage-to-Markdown</button>
       <button onclick="runPreview('email')">Test Email Verifier (MX/SPF/DMARC)</button>
       <button onclick="runPreview('ats')">Test Live ATS Jobs Feed</button>
       <button onclick="runPreview('dns')">Test DNS &amp; DMARC Security Audit</button>
@@ -65,6 +69,9 @@
       <tr><td>Website Contacts, Socials &amp; Tech Stack</td><td>$2.00 &ndash; $5.00 / 1,000</td><td><strong>$0.80 / 1,000</strong> ($0.51 Diamond)</td><td>$0.008 / domain</td></tr>
       <tr><td>Shopify Products &amp; Pricing Scraper</td><td>$0.90 &ndash; $3.00 / 1,000</td><td><strong>$0.45 / 1,000</strong> ($0.29 Diamond)</td><td>Apify bulk</td></tr>
       <tr><td>Hacker News Hiring &amp; Trends Scraper</td><td>$0.50 &ndash; $1.50 / 1,000</td><td><strong>$0.25 / 1,000</strong> ($0.16 Diamond)</td><td>Apify bulk</td></tr>
+      <tr><td>Edge Webpage-to-Markdown Extractor</td><td>$0.005 &ndash; $0.02 / page</td><td>Edge instant</td><td><strong>$0.003 / call</strong></td></tr>
+      <tr><td>EVM Token Honeypot &amp; DEX Liquidity Audit</td><td>$0.01 &ndash; $0.05 / call</td><td><strong>$0.50 / 1,000</strong></td><td><strong>$0.005 / call</strong></td></tr>
+      <tr><td>EVM Wallet Risk &amp; Balance Intel</td><td>$0.01 &ndash; $0.05 / call</td><td>Edge instant</td><td><strong>$0.004 / call</strong></td></tr>
       <tr><td>ISO-20022 / SEC EDGAR / OSV SBOM / EU VAT</td><td>$29 &ndash; $299 / mo</td><td><strong>$0.003 &ndash; $0.005 / item</strong></td><td>$0.006 &ndash; $0.010 / call</td></tr>
     </tbody>
   </table>
@@ -89,7 +96,7 @@
     "aegis-402": { "url": "https://api-402.lumorb.com/mcp" }
   }
 }</pre>
-  <footer>Aegis-402 &middot; Published on <a href="https://registry.modelcontextprotocol.io/v0.1/servers/io.github.xiaokaizhou%2Faegis-402/versions/latest">Official MCP Registry</a> &middot; <a href="https://api-402.lumorb.com/openapi.json">OpenAPI 3.1</a> &middot; <a href="https://api-402.lumorb.com/llms.txt">llms.txt</a></footer>
+  <footer>Aegis-402 &middot; Listed on <a href="https://glama.ai/mcp/connectors/io.github.xiaokaizhou/aegis-402" target="_blank" rel="noopener">Glama MCP Connector</a> &middot; <a href="https://registry.modelcontextprotocol.io/v0.1/servers/io.github.xiaokaizhou%2Faegis-402/versions/latest">Official MCP Registry</a> &middot; <a href="https://api-402.lumorb.com/docs">Live Docs</a> &middot; <a href="https://api-402.lumorb.com/openapi.json">OpenAPI 3.1</a> &middot; <a href="https://api-402.lumorb.com/llms.txt">llms.txt</a></footer>
 </div>
 <script>
 async function runPreview(tool){
